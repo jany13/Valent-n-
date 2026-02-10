@@ -1,0 +1,159 @@
+<!DOCTYPE html>  
+<html lang="cs">  
+<head>  
+  <meta charset="UTF-8" />  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />  
+  <title>Be My Valentine</title>  
+  
+  <style>  
+    * { box-sizing: border-box; }  
+  
+    body {  
+      margin: 0;  
+      font-family: Arial, sans-serif;  
+      background: #0f172a;  
+      color: white;  
+      display: flex;  
+      justify-content: center;  
+      align-items: center;  
+      min-height: 100dvh;  
+      padding: 16px;  
+    }  
+  
+    .container {  
+      width: 100%;  
+      max-width: 420px;  
+      text-align: center;  
+      background: rgba(255, 255, 255, 0.06);  
+      border-radius: 16px;  
+      padding: 20px 16px;  
+    }  
+  
+    img {  
+      width: 110px;  
+      max-width: 40vw;  
+      height: auto;  
+      margin-bottom: 14px;  
+    }  
+  
+    h2 {  
+      margin: 0;  
+      font-size: 22px;  
+      line-height: 1.2;  
+    }  
+  
+    .buttons {  
+      margin-top: 18px;  
+      display: flex;  
+      gap: 12px;  
+      justify-content: center;  
+      flex-wrap: wrap;  
+    }  
+  
+    button {  
+      border: none;  
+      border-radius: 12px;  
+      cursor: pointer;  
+      padding: 14px 18px;  
+      font-size: 18px;  
+      min-width: 140px;  
+      touch-action: manipulation;  
+    }  
+  
+    .yes-button {  
+      background: #ec4899;  
+      color: white;  
+    }  
+  
+    .no-button {  
+      background: #334155;  
+      color: white;  
+      position: relative;  
+    }  
+  
+    .hidden {  
+      display: none;  
+    }  
+  
+    @media (max-width: 360px) {  
+      h2 { font-size: 20px; }  
+      button { width: 100%; min-width: 0; }  
+      img { width: 95px; }  
+    }  
+  </style>  
+</head>  
+  
+<body>  
+  
+  <!-- STRÁNKA 1 -->  
+  <div class="container" id="page1">  
+    <img src="https://media.tenor.com/zJvexdmTjA4AAAAC/bear-love.gif" alt="bear" />  
+    <h2>Chceš být moje Valentýnka? 💘</h2>  
+  
+    <div class="buttons">  
+      <button class="yes-button" id="yesBtn">Yes</button>  
+      <button class="no-button" id="noBtn">No</button>  
+    </div>  
+  </div>  
+  
+  <!-- STRÁNKA 2 -->  
+  <div class="container hidden" id="page2">  
+    <h2 style="font-size:30px;margin-bottom:10px;">💖 Jupí! 💖</h2>  
+    <p style="margin:0;font-size:18px;">Šťastného Valentýna 😄</p>  
+  </div>  
+  
+  <script>  
+    let messageIndex = 0;  
+  
+    const messages = [  
+      "Jsi si jistá?",  
+      "Zkus to znova Monke",  
+      "Koupím ti křečka",  
+      "Lásko poslední šance",  
+      "Už to vážně, není vtipné.",  
+      "Sem smutný.."  
+    ];  
+  
+    const noBtn = document.getElementById("noBtn");  
+    const yesBtn = document.getElementById("yesBtn");  
+    const page1 = document.getElementById("page1");  
+    const page2 = document.getElementById("page2");  
+  
+    function moveNoButton() {  
+      const maxX = window.innerWidth - noBtn.offsetWidth - 20;  
+      const maxY = window.innerHeight - noBtn.offsetHeight - 20;  
+  
+      const x = Math.random() * maxX;  
+      const y = Math.random() * maxY;  
+  
+      noBtn.style.position = "fixed";  
+      noBtn.style.left = `${x}px`;  
+      noBtn.style.top = `${y}px`;  
+  
+      noBtn.textContent = messages[messageIndex];  
+      messageIndex = (messageIndex + 1) % messages.length;  
+  
+      const currentSize = parseFloat(  
+        window.getComputedStyle(yesBtn).fontSize  
+      );  
+      yesBtn.style.fontSize = `${currentSize * 1.4}px`;  
+    }  
+  
+    noBtn.addEventListener("touchstart", (e) => {  
+      e.preventDefault();  
+      moveNoButton();  
+    });  
+  
+    noBtn.addEventListener("click", (e) => {  
+      e.preventDefault();  
+      moveNoButton();  
+    });  
+  
+    yesBtn.addEventListener("click", () => {  
+      page1.classList.add("hidden");  
+      page2.classList.remove("hidden");  
+    });  
+  </script>  
+  
+</body>  
+</html>  
